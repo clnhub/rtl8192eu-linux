@@ -387,8 +387,8 @@ struct pwrctrl_priv {
 	u8		bInSuspend;
 #ifdef CONFIG_BT_COEXIST
 	u8		bAutoResume;
-	u8		autopm_cnt;
 #endif
+	u8		autopm_cnt;
 	u8		bSupportRemoteWakeup;
 	u8		wowlan_wake_reason;
 	u8		wowlan_last_wake_reason;

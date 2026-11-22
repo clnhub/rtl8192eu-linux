@@ -1149,12 +1149,15 @@ static _adapter *rtw_usb_primary_adapter_init(struct dvobj_priv *dvobj,
 #endif
 	/* 2012-07-11 Move here to prevent the 8723AS-VAU BT auto suspend influence */
 #if (LINUX_VERSION_CODE >= KERNEL_VERSION(2, 6, 33))
-	if (usb_autopm_get_interface(pusb_intf) < 0)
-		RTW_INFO("can't get autopm:\n");
+	if (usb_autopm_get_interface(pusb_intf) < 0) {
+                RTW_INFO("can't get autopm:\n");
+	} else {
+                dvobj_to_pwrctl(dvobj)->autopm_cnt = 1;
+	};
 #endif
-#ifdef CONFIG_BT_COEXIST
+/*#ifdef CONFIG_BT_COEXIST
 	dvobj_to_pwrctl(dvobj)->autopm_cnt = 1;
-#endif
+#endif*/
 
 	/* set mac addr */
 	rtw_macaddr_cfg(adapter_mac_addr(padapter), get_hal_mac_addr(padapter));
@@ -1220,8 +1223,8 @@ static void rtw_usb_primary_adapter_deinit(_adapter *padapter)
 
 	RTW_INFO("+r871xu_dev_remove, hw_init_completed=%d\n", rtw_get_hw_init_completed(padapter));
 
-#ifdef CONFIG_BT_COEXIST
-	if (1 == pwrctl->autopm_cnt) {
+/*#ifdef CONFIG_BT_COEXIST */
+if (1 == pwrctl->autopm_cnt) {
 #if (LINUX_VERSION_CODE >= KERNEL_VERSION(2, 6, 33))
 		usb_autopm_put_interface(adapter_to_dvobj(padapter)->pusbintf);
 #elif (LINUX_VERSION_CODE >= KERNEL_VERSION(2, 6, 20))
@@ -1231,7 +1234,7 @@ static void rtw_usb_primary_adapter_deinit(_adapter *padapter)
 #endif
 		pwrctl->autopm_cnt--;
 	}
-#endif
+/*#endif*/
 
 	rtw_free_drv_sw(padapter);
 
