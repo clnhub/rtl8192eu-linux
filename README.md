@@ -98,4 +98,4 @@ If you open an issue because the driver is not working, please post:
 1. kernel version & distribution name/version
 2. output of `make.log` file if it does not compile
 3. output of `lsusb`  and `lsmod | grep 8192eu` commands if it does compile but does not work
-4. (limited) output of `sudo dmesg | grep -i 8192eu` command
+4. (limited) output of `sudo dmesg -T | grep -i 8192eu` command
