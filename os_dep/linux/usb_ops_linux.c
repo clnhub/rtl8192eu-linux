@@ -742,7 +742,7 @@ static void usb_init_recvbuf(_adapter *padapter, struct recv_buf *precvbuf)
 
 }
 
-static int recvbuf2recvframe(PADAPTER padapter, void *ptr);
+/* int recvbuf2recvframe(PADAPTER padapter, void *ptr); */
 
 #ifdef CONFIG_USE_USB_BUFFER_ALLOC_RX
 void usb_recv_tasklet(unsigned long priv)

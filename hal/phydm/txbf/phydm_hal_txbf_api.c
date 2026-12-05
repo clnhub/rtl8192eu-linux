@@ -686,7 +686,7 @@ void phydm_bf_debug(void *dm_void, char input[][16], u32 *_used, char *output,
 		return;
 	}
 	for (i = 0; i < 3; i++) {
-		if (input[i + 1])
+		if (input[i + 1][0] != '\0')
 			PHYDM_SSCANF(input[i + 1], DCMD_DECIMAL, &var1[i]);
 	}
 	if (var1[0] == 0) {
