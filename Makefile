@@ -1,4 +1,4 @@
-ccflags-y += -O1
+ccflags-y += -O2
 #ccflags-y += -O3
 #ccflags-y += -Wall
 #ccflags-y += -Wextra
@@ -8,7 +8,6 @@ ccflags-y += -O1
 ccflags-y += -Wmissing-prototypes
 ccflags-y += -Werror=missing-prototypes
 ccflags-y += -Wno-error=date-time
-#ccflags-y += -DCONFIG_RTW_LED -DCONFIG_RTW_SW_LED -DCONFIG_LED_ENABLE
 
 ccflags-y += -Wno-unused-variable
 #ccflags-y += -Wno-unused-value
@@ -80,6 +79,7 @@ CONFIG_REDUCE_TX_CPU_LOADING = n
 CONFIG_BR_EXT = y
 CONFIG_TDLS = n
 CONFIG_WIFI_MONITOR = n
+CONFIG_LED_MODE = n
 CONFIG_MCC_MODE = n
 CONFIG_APPEND_VENDOR_IE_ENABLE = n
 CONFIG_RTW_NAPI = y
@@ -98,6 +98,20 @@ CONFIG_RTW_ANDROID = 0
 
 KDIR ?= /lib/modules/$(shell uname -r)/build
 KREL := $(shell make -s -C $(KDIR) kernelrelease)
+
+ifeq ($(CONFIG_LED_MODE),y)
+ccflags-y += -DCONFIG_RTW_LED -DCONFIG_RTW_SW_LED -DCONFIG_LED_ENABLE
+endif
+
+ifeq ($(MAKELEVEL),0)
+ifeq ($(CONFIG_LED_MODE),y)
+$(info led_mode enabled)
+endif
+
+ifeq ($(CONFIG_WIFI_MONITOR),y)
+$(info monitor_mode enabled)
+endif
+endif
 
 CFG80211_HEADER ?= $(KDIR)/include/net/cfg80211.h
 has_monitor_channel_netdev := $(shell \

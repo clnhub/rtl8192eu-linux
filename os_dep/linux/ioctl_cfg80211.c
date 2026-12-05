@@ -10301,7 +10301,7 @@ static int rtw_cfg80211_init_wiphy(_adapter *adapter, struct wiphy *wiphy)
 #endif
 
 #if (LINUX_VERSION_CODE >= KERNEL_VERSION(3, 11, 0))
-#ifdef CONFIG_WIFI_MONITOR
+#if defined(CONFIG_WIFI_MONITOR) && defined(WIPHY_FLAG_SUPPORTS_5_10_MHZ)
 	/* Currently only for Monitor debugging */
 	wiphy->flags |= WIPHY_FLAG_SUPPORTS_5_10_MHZ;
 #endif
