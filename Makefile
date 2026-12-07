@@ -24,6 +24,16 @@ endif
 
 ccflags-y += -I$(src)/include
 
+# struct usb_driver's drvwrap member has been removed in Linux 6.8, but
+# the change has also been backported to stable branches (i.e. 6.1.y and
+# 6.6.y), so a kernel version check is not enough: look for it in the
+# kernel headers instead.
+ifneq ($(wildcard $(srctree)/include/linux/usb.h),)
+ifeq ($(shell grep -s 'struct usbdrv_wrap' $(srctree)/include/linux/usb.h),)
+ccflags-y += -DRTW_USB_NO_DRVWRAP
+endif
+endif
+
 ldflags-y += --strip-debug
 
 CONFIG_AUTOCFG_CP = n
